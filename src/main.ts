@@ -4,6 +4,11 @@
  * keeps heavy hashing in a dedicated worker fed by File.stream().
  */
 
+// feedback:begin (managed by hub/scripts/feedback/backfill.mjs)
+import { mountFeedback } from './feedback';
+mountFeedback();
+// feedback:end
+
 import './styles/main.css';
 import type {
   AlgoId,
