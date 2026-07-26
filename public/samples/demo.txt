@@ -1,0 +1,24 @@
+Verisum — sample file
+=====================
+
+This little text file ships with Verisum so you can try the tool without
+hunting for something to drop in. When you click "Try a sample", Verisum reads
+these exact bytes and computes their checksums — SHA-256, SHA-512, MD5, BLAKE3
+and more — entirely inside your browser. Nothing is uploaded anywhere.
+
+A checksum (or "hash") is a short fingerprint of a file's contents. Change a
+single character below and every digest changes completely. That is what makes
+checksums useful: publishers list the expected hash next to a download, and you
+recompute it locally to confirm the file arrived intact and untampered.
+
+To see verification in action, hash this file, copy the SHA-256 digest it shows,
+then paste it back into the "Verify against a published checksum" box. Verisum
+will report an instant MATCH. Edit any line, re-hash, and it will no longer match.
+
+Lorem ipsum, for a little more length:
+The quick brown fox jumps over the lazy dog.
+Sphinx of black quartz, judge my vow.
+Pack my box with five dozen liquor jugs.
+How razorback-jumping frogs can level six piqued gymnasts.
+
+— Built for verisum.benrichardson.dev. Runs offline, no account, no tracking.

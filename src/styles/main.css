@@ -130,6 +130,14 @@ a:hover { text-decoration: underline; }
 .dz-sub { margin: 0 0 0.4rem; font-size: 0.9rem; color: var(--text-secondary); }
 .dz-link { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
 .dz-formats { margin: 0; font-size: 0.78rem; color: var(--text-tertiary); }
+.sample-link {
+  display: inline-flex; align-items: center; gap: 6px; margin-top: 0.85rem;
+  padding: 6px 13px; border: 1px solid var(--border-default); border-radius: 999px;
+  background: var(--bg-elevated); color: var(--accent); font: inherit; font-size: 0.82rem;
+  font-weight: 600; cursor: pointer; transition: border-color var(--tr), background var(--tr);
+}
+.sample-link:hover { border-color: var(--accent-dim); background: var(--accent-glow); }
+.sample-link svg { color: var(--accent); }
 
 /* ─────────────────────────── algorithm bar ─────────────────────────── */
 .algo-bar { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; margin: 1.1rem 0 0.4rem; }

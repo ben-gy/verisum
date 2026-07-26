@@ -187,6 +187,10 @@ function render(): void {
             <p class="dz-title">Drop a file to checksum</p>
             <p class="dz-sub">or <span class="dz-link">choose files</span> — hash several at once</p>
             <p class="dz-formats">Any file, any size. Streamed and hashed on your device — nothing is uploaded.</p>
+            <button type="button" class="sample-link" id="sample-btn">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+              Try a sample file
+            </button>
             <input type="file" id="file-input" multiple hidden />
           </section>
 
@@ -381,9 +385,35 @@ function wireDropzone(): void {
     const files = (e as DragEvent).dataTransfer?.files;
     if (files && files.length) addFiles(files);
   });
+
+  // "Try a sample" pill lives inside the dropzone, so stop the click from
+  // bubbling up and opening the file picker.
+  document.getElementById('sample-btn')?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    void loadSample();
+  });
 }
 
-function addFiles(list: FileList): void {
+/**
+ * Fetch the bundled sample file and route it through the exact same ingestion
+ * path a real upload uses (`addFiles`), so it gets streamed, hashed and shown
+ * identically.
+ */
+async function loadSample(): Promise<void> {
+  try {
+    log.read('Loading sample file');
+    const res = await fetch('samples/demo.txt');
+    if (!res.ok) throw new Error(`sample fetch ${res.status}`);
+    const blob = await res.blob();
+    const file = new File([blob], 'verisum-sample.txt', { type: 'text/plain' });
+    addFiles([file]);
+  } catch (err) {
+    toast('Could not load the sample file.', 'err');
+    log.read(`Sample failed: ${err instanceof Error ? err.message : String(err)}`, 'err');
+  }
+}
+
+function addFiles(list: FileList | File[]): void {
   ensureWorker();
   let added = 0;
   for (const file of Array.from(list)) {
@@ -927,23 +957,14 @@ function initShortcuts(): void {
 
 /* ------------------------------------------------------------ bootstrap */
 
-function registerServiceWorker(): void {
-  if (!import.meta.env.DEV && 'serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('/sw.js').catch(() => {
-        /* offline support is best-effort */
-      });
-    });
-  }
-}
-
 function main(): void {
   render();
   initModals();
   initGlossary();
   initShortcuts();
   emit('system', 'ok', 'Verisum ready — no server, nothing uploaded');
-  registerServiceWorker();
+  // Service worker (offline support) is registered by vite-plugin-pwa's
+  // auto-injected registration — no manual navigator.serviceWorker.register here.
 }
 
 main();
